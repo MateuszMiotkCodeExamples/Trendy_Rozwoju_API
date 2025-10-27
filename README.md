@@ -1,45 +1,34 @@
-# Hex Demo (Spring Boot) — minimalny przykład architektury heksagonalnej
+# GraphQL Basic Example
 
-## Uruchomienie
+## 🚀 Szybki start
 
 ```bash
-cd hex-demo
-./mvnw spring-boot:run
-# lub: mvn spring-boot:run
+mvn spring-boot:run
 ```
 
-Otwórz w przeglądarce:
-```
-http://localhost:8080/greet?name=Jan
-```
-Odpowiedź:
-```
-Hello, Jan!
+Aplikacja: http://localhost:8080/graphiql
+
+## 📚 Przykładowe zapytania
+
+### Pobierz wszystkie książki
+```graphql
+query {
+  allBooks {
+    id
+    title
+    author
+    year
+  }
+}
 ```
 
-## Struktura (ports & adapters)
-
-```
-hex-demo/src/main/java/com/example/hexdemo/
-├── HexDemoApplication.java
-├── application/
-│   ├── GreetService.java                # Use case (implements port IN)
-│   └── port/
-│       ├── in/
-│       │   └── GreetUseCase.java        # Port IN
-│       └── out/
-│           └── GreetingTemplatePort.java# Port OUT
-├── adapters/
-│   ├── persistence/
-│   │   └── InMemoryGreetingAdapter.java # Adapter OUT (implements Port OUT)
-│   └── web/
-│       └── GreetingController.java      # Adapter IN (HTTP)
+### Dodaj książkę
+```graphql
+mutation {
+  addBook(title: "1984", author: "George Orwell", year: 1949) {
+    id
+    title
+  }
+}
 ```
 
-## Zasada
-- Web (adapter IN) woła use-case przez port IN.
-- Use-case (service) zależy od portu OUT.
-- Adapter OUT implementuje port OUT (tu: in-memory szablon powitania).
-
-
-# Trendy_Rozwoju_API
