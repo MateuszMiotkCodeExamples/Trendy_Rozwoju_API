@@ -1,0 +1,17 @@
+type Book {
+    id: ID!
+    title: String!
+    author: String!
+    year: Int!
+}
+
+type Query {
+    allBooks: [Book!]!
+    bookById(id: ID!): Book
+}
+
+type Mutation {
+    addBook(title: String!, author: String!, year: Int!): Book!
+    deleteBook(id: ID!): Boolean!
+}
+
